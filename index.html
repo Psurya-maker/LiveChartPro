@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveChartPro - Professional Trading Charts</title>
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { height: 70vh; }
+        .tradingview-widget { height: 500px; width: 100%; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-900 to-purple-900 shadow-2xl">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-500 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent">
+                        LiveChartPro
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <select id="symbolSelect" class="bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="BINANCE:BTCUSDT">BTC/USDT</option>
+                        <option value="BINANCE:ETHUSDT">ETH/USDT</option>
+                        <option value="BINANCE:ADAUSDT">ADA/USDT</option>
+                        <option value="BINANCE:SOLUSDT">SOL/USDT</option>
+                        <option value="BINANCE:DOTUSDT">DOT/USDT</option>
+                    </select>
+                    <button id="themeToggle" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-all">
+                        🌙
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Main Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Primary Chart -->
+            <div class="lg:col-span-2 bg-gray-800 rounded-2xl p-6 shadow-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold" id="chartTitle">BTC/USDT</h2>
+                    <div class="flex space-x-2">
+                        <button class="chart-interval px-3 py-1 bg-gray-700 rounded-lg hover:bg-gray-600 text-sm">1m</button>
+                        <button class="chart-interval px-3 py-1 bg-gray-700 rounded-lg hover:bg-gray-600 text-sm">5m</button>
+                        <button class="chart-interval px-3 py-1 bg-gray-700 rounded-lg hover:bg-gray-600 text-sm active">1h</button>
+                        <button class="chart-interval px-3 py-1 bg-gray-700 rounded-lg hover:bg-gray-600 text-sm">1D</button>
+                        <button class="chart-interval px-3 py-1 bg-gray-700 rounded-lg hover:bg-gray-600 text-sm">1W</button>
+                    </div>
+                </div>
+                <div id="chart" class="chart-container border border-gray-700 rounded-xl"></div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Price Info -->
+                <div class="bg-gray-800 rounded-2xl p-6 shadow-2xl">
+                    <h3 class="font-semibold mb-4">Price Info</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>Price:</span>
+                            <span id="currentPrice" class="font-mono font-semibold text-2xl">$43,250.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-green-400">
+                            <span>24h Change:</span>
+                            <span id="priceChange">+2.45% (+$1,020)</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-400">
+                            <span>24h High:</span>
+                            <span>$44,120</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-400">
+                            <span>24h Low:</span>
+                            <span>$42,180</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TradingView Widget -->
+                <div class="bg-gray-800 rounded-2xl p-6 shadow-2xl">
+                    <h3 class="font-semibold mb-4">Market Overview</h3>
+                    <!-- TradingView Widget -->
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <div class="tradingview-widget-copyright">
+                            <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">
+                                <span class="blue-text">Track all markets on TradingView</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TradingView Widget Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+    {
+        "autosize": true,
+        "symbol": "BINANCE:BTCUSDT",
+        "interval": "1H",
+        "timezone": "exchange",
+        "theme": "dark",
+        "backgroundColor": "rgba(17, 17, 17, 1)",
+        "style": "1",
+        " withdateranges": true,
+        "hide_side_toolbar": false,
+        "hide_legend": false,
+        "save_image": false,
+        "locale": "en",
+        "container_id": "tradingview_widget"
+    }
+    </script>
+
+    <script>
+        // Your API Keys
+        const TRADINGVIEW_API_KEY = 'ZM7Q7V8CI1T822I0';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrZ2xyenl6eWRlY2V4d2V1cHF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MjMzOTQsImV4cCI6MjA5MDA5OTM5NH0.kumxI7SaMiheG84pHLWaRkiWWPsNptL1nOnK21FqaWY';
+
+        let chart = null;
+        let currentSymbol = 'BINANCE:BTCUSDT';
+
+        // Initialize chart
+        function initChart() {
+            const chartContainer = document.getElementById('chart');
+            chart = LightweightCharts.createChart(chartContainer, {
+                layout: {
+                    background: { color: '#111827' },
+                    textColor: '#d1d5db',
+                },
+                grid: {
+                    vertLines: { color: '#374151' },
+                    horzLines: { color: '#374151' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                rightPriceScale: {
+                    borderColor: '#374151',
+                },
+                timeScale: {
+                    borderColor: '#374151',
+                },
+                localization: {
+                    locale: 'en-US',
+                },
+            });
+
+            const candlestickSeries = chart.addCandlestickSeries({
+                upColor: '#10b981',
+                downColor: '#ef4444',
+                borderVisible: false,
+                wickUpColor: '#10b981',
+                wickDownColor: '#ef4444',
+            });
+
+            loadChartData(currentSymbol);
+        }
+
+        async function loadChartData(symbol) {
+            try {
+                // Mock real-time data (replace with your TradingView API call)
+                const response = await fetchChartData(symbol);
+                const candlestickSeries = chart.getSeriesById('main');
+                candlestickSeries.setData(response);
+            } catch (error) {
+                console.error('Error loading chart data:', error);
+            }
+        }
+
+        // Mock TradingView API data fetch
+        async function fetchChartData(symbol) {
+            // In production, use your TradingView API key here
+            // Example: https://api.tradingview.com/v1/symbols/${symbol}/bars?apikey=${TRADINGVIEW_API_KEY}
+            
+            // Sample data for demo
+            return Array.from({ length: 100 }, (_, i) => ({
+                time: Math.floor(Date.now() / 1000) - (100 - i) * 3600,
+                open: 43250 + (Math.random() - 0.5) * 1000,
+                high: 43500 + (Math.random() - 0.5) * 500,
+                low: 43000 + (Math.random() - 0.5) * 500,
+                close: 43250 + (Math.random() - 0.5) * 1000,
+            }));
+        }
+
+        // Event Listeners
+        document.getElementById('symbolSelect').addEventListener('change', (e) => {
+            currentSymbol = e.target.value;
+            document.getElementById('chartTitle').textContent = e.target.value.replace('BINANCE:', '');
+            loadChartData(currentSymbol);
+        });
+
+        document.querySelectorAll('.chart-interval').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.chart-interval').forEach(b => b.classList.remove('active', 'bg-indigo-600'));
+                this.classList.add('active', 'bg-indigo-600');
+            });
+        });
+
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            document.body.classList.toggle('bg-gray-900');
+            document.body.classList.toggle('bg-gray-100');
+            this.textContent = document.body.classList.contains('bg-gray-900') ? '🌙' : '☀️';
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', initChart);
+    </script>
+</body>
+</html>
